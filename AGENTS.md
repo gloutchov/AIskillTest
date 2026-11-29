@@ -48,6 +48,14 @@ Questo file definisce come lavorare nel repository `AIskillTest`.
 - Aggiornare `AGENTS.md` quando cambiano regole operative, flusso Git, standard di qualita' o vincoli di progetto.
 - Aggiungere note a eventuali altri documenti Markdown quando una modifica rende obsolete istruzioni, esempi o checklist.
 
+## Skill Codex
+
+Quando disponibili, usare le skill HOME per la manutenzione di AIskillTest.
+
+- `$documentazione-progetto` per i documenti Markdown. Seguire [Documentazione Markdown](#documentazione-markdown) e le regole del progetto per i file usati dai generatori.
+- `$autorizzazioni-progetto` per consenso, dati dei rispondenti e operazioni distruttive. Applicare [Gestione dati](#gestione-dati).
+- `$github-home` per identità e verifiche Git comuni. Per branch, validazione e deploy Pages seguire le regole di questo file e di `PLAN.md`.
+
 ## Qualita' e validazione
 
 Prima di proporre una modifica per la validazione:
