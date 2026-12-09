@@ -1,11 +1,10 @@
-# .github/dependabot.yml — standard gloutchov, cadenza settimanale (9/12/2026)
+# .github/dependabot.yml — standard gloutchov, cadenza mensile (9/12/2026)
 version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
       time: "08:00"
       timezone: "Europe/Rome"
     open-pull-requests-limit: 2

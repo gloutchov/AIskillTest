@@ -931,12 +931,13 @@ Base della review `8a98a8f`. I target sono indicativi e seguono l'ordine delle m
 
 ## Patch – Configurazione Dependabot standard / Standard Dependabot configuration
 
-- Obiettivo: abilitare gli aggiornamenti di versione delle GitHub Actions con la configurazione standard settimanale, limitata al workflow reale `pages.yml`.
-- Objective: enable GitHub Actions version updates with the standard weekly configuration, limited to the real `pages.yml` workflow.
+- Obiettivo: abilitare gli aggiornamenti di versione delle GitHub Actions con la configurazione standard mensile, limitata al workflow reale `pages.yml`.
+- Objective: enable GitHub Actions version updates with the standard monthly configuration, limited to the real `pages.yml` workflow.
 - Branch: `patch/dependabot-standard`, creato da `main` (`4419bd1`).
+- Branch: `patch/dependabot-standard`, created from `main` (`4419bd1`).
 - Incremento versione / Version bump: nessuno. La versione applicativa resta **3.5.8**. Nessun tag `vX.Y.Z`. / None. The application version stays **3.5.8**. No `vX.Y.Z` tag.
-- Attività: aggiungere `.github/dependabot.yml` per il solo ecosistema `github-actions`, con `directory: "/"`, cadenza settimanale il lunedì alle 08:00 Europe/Rome, limite di 2 pull request, cooldown di 7 giorni, messaggi `ci(deps)` e un solo gruppo. Non aggiungere altri ecosistemi: nel repository non ci sono manifest di dipendenze. Aggiungere in `MAP.md` la riga del nuovo file accanto a `.github/workflows/pages.yml`.
-- Work: add `.github/dependabot.yml` for the `github-actions` ecosystem only, with `directory: "/"`, a weekly schedule on Monday at 08:00 Europe/Rome, an open pull request limit of 2, a 7-day cooldown, `ci(deps)` messages, and one group. Do not add other ecosystems: the repository has no dependency manifests. Add the new file to `MAP.md` next to `.github/workflows/pages.yml`.
+- Attività: aggiungere `.github/dependabot.yml` per il solo ecosistema `github-actions`, con `directory: "/"`, cadenza mensile alle 08:00 Europe/Rome, limite di 2 pull request, cooldown di 7 giorni, messaggi `ci(deps)` e un solo gruppo. Non aggiungere altri ecosistemi: nel repository non ci sono manifest di dipendenze. Aggiungere in `MAP.md` la riga del nuovo file accanto a `.github/workflows/pages.yml`.
+- Work: add `.github/dependabot.yml` for the `github-actions` ecosystem only, with `directory: "/"`, a monthly schedule at 08:00 Europe/Rome, an open pull request limit of 2, a 7-day cooldown, `ci(deps)` messages, and one group. Do not add other ecosystems: the repository has no dependency manifests. Add the new file to `MAP.md` next to `.github/workflows/pages.yml`.
 - Criteri di accettazione: il file è `version: 2` e usa soltanto chiavi documentate per questo ecosistema; la directory corrisponde a `.github/workflows/`; nessuna dipendenza runtime, nessun comportamento del test e nessuna impostazione di alert o security update cambia.
 - Acceptance: the file is `version: 2` and uses only keys documented for this ecosystem; the directory matches `.github/workflows/`; no runtime dependency, test behavior, alert setting, or security-update setting changes.
 - Test: controlli locali già previsti dal repository, solo per confermare che la configurazione non rompe nulla. Nessuna CI remota parte da questo commit locale.
@@ -945,7 +946,7 @@ Base della review `8a98a8f`. I target sono indicativi e seguono l'ordine delle m
 - Documentation: this Italian and English entry, and one line in `MAP.md` next to the workflow already listed. `SECURITY_MODEL.md` describes action commit pins, not update management, and stays unchanged.
 - Release: nessuna. La modifica riguarda soltanto la configurazione CI. / None. The change is CI configuration only.
 - Verifiche locali 2026-12-09: sintassi YAML e chiavi controllate sulla Dependabot options reference; 87 test Node riusciti con `node --test --experimental-test-isolation=none tests/*.test.mjs` (Node v22.23.5 rifiuta il flag stabile `--test-isolation=none`) e `git diff --check` senza errori. / Local checks on 2026-12-09: YAML syntax and keys checked against the Dependabot options reference; 87 Node tests passed with `node --test --experimental-test-isolation=none tests/*.test.mjs` (Node v22.23.5 rejects the stable `--test-isolation=none` flag) and `git diff --check` reported no errors.
-- Stato / Status: **M**. Commit locale sul branch dedicato, in attesa del controllo del progettista. Nessun push, pull request, merge, tag o release. / **M**. Local commit on the dedicated branch, awaiting the designer's review. No push, pull request, merge, tag, or release.
+- Stato / Status: **M**. Il branch è pubblicato con la PR #1 (https://github.com/gloutchov/AIskillTest/pull/1), in revisione, senza merge, tag né release. / **M**. The branch is published with PR #1 (https://github.com/gloutchov/AIskillTest/pull/1), under review, with no merge, tag, or release.
 
 ## Backlog opzionale
 
