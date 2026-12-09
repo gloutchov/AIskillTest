@@ -946,7 +946,7 @@ Base della review `8a98a8f`. I target sono indicativi e seguono l'ordine delle m
 - Documentation: this Italian and English entry, and one line in `MAP.md` next to the workflow already listed. `SECURITY_MODEL.md` describes action commit pins, not update management, and stays unchanged.
 - Release: nessuna. La modifica riguarda soltanto la configurazione CI. / None. The change is CI configuration only.
 - Verifiche locali 2026-12-09: sintassi YAML e chiavi controllate sulla Dependabot options reference; 87 test Node riusciti con `node --test --experimental-test-isolation=none tests/*.test.mjs` (Node v22.23.5 rifiuta il flag stabile `--test-isolation=none`) e `git diff --check` senza errori. / Local checks on 2026-12-09: YAML syntax and keys checked against the Dependabot options reference; 87 Node tests passed with `node --test --experimental-test-isolation=none tests/*.test.mjs` (Node v22.23.5 rejects the stable `--test-isolation=none` flag) and `git diff --check` reported no errors.
-- Stato / Status: **M**. Il branch è pubblicato con la PR #1 (https://github.com/gloutchov/AIskillTest/pull/1), in revisione, senza merge, tag né release. / **M**. The branch is published with PR #1 (https://github.com/gloutchov/AIskillTest/pull/1), under review, with no merge, tag, or release.
+- Stato / Status: **C**. Il branch è pubblicato con la PR #1 (https://github.com/gloutchov/AIskillTest/pull/1); revisioni di Vesta e Vulcano; chiusura approvata da Glauco con merge normale e cancellazione del branch, senza tag né release. / **C**. The branch is published with PR #1 (https://github.com/gloutchov/AIskillTest/pull/1); reviews by Vesta and Vulcano; closure approved by Glauco with a normal merge and branch deletion, with no tag or release.
 
 ## Backlog opzionale
 
