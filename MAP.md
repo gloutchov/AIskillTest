@@ -25,6 +25,7 @@
 |   |-- editorial-text.test.mjs Verifica di spiegazioni, resoconti e punteggi
 |   |-- helpers/                Adattatore DOM e confronti con versioni precedenti
 |   `-- fixtures/               Dati sintetici e SHA-256 di riferimento
+|-- .github/dependabot.yml      Aggiornamenti settimanali delle GitHub Actions
 |-- .github/workflows/pages.yml Test, creazione artefatto e deploy da main
 |-- docs/
 |   |-- QA.md, SCORING.md        Verifiche e contratto dei risultati
