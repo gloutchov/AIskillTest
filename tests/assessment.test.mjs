@@ -296,6 +296,47 @@ test("auto-advance remains reversible and requires explicit Next for multi/text"
   assert.equal(r.run("isAutoAdvanceQuestion(bank.find(q=>q.type==='multi'))"),false);assert.equal(r.run("isAutoAdvanceQuestion(bank.find(q=>q.type==='text'))"),false);
 });
 
+test("keyboard and non-pointer radio changes stay on the question; pointer clicks advance", () => {
+  const r = runtime();
+  r.run(`state.meta = meta; questions = questionsForMode(buildQuestionForm('A'),getModeById('complete')); state.index = 0;`);
+  const radios = [1,2,3,4,5].map(value => ({
+    value: String(value), checked: false, events: {},
+    addEventListener(type, fn) { this.events[type] = fn; },
+    closest() { return { classList: { toggle() {} } }; }
+  }));
+  r.context.document.querySelectorAll = () => radios;
+  r.run("renderQuestion()");
+  function change(index, detail) {
+    const radio = radios[index];
+    radios.forEach(other => { other.checked = other === radio; });
+    if (detail !== undefined) radio.events.click({ detail });
+    radio.events.change();
+  }
+  radios[0].events.keydown({ key: "ArrowDown" });
+  change(1);
+  assert.equal(r.run("state.index"), 0);
+  assert.equal(r.timers.size, 0);
+  change(2, 0);
+  assert.equal(r.run("state.answers[questions[0].id]"), 3);
+  assert.equal(r.timers.size, 0);
+  change(3, 1);
+  assert.equal(r.timers.size, 1);
+  radios[3].events.keydown({key: "ArrowDown"});
+  assert.equal(r.timers.size, 0);
+  change(4);
+  assert.equal(r.run("state.answers[questions[0].id]"), 5);
+  assert.equal(r.run("state.index"), 0);
+  r.run("goNext()");
+  assert.equal(r.run("state.index"), 1);
+  r.run("goPrev()");
+  assert.equal(r.run("state.index"), 0);
+  assert.equal(r.run("state.answers[questions[0].id]"), 5);
+  change(0, 1);
+  assert.equal(r.timers.size, 1);
+  r.timers.values().next().value();
+  assert.equal(r.run("state.index"), 1);
+});
+
 test("the full-test breakdown exists in the landing markup and displays all four areas in either language", () => {
   const html = read("ai_skill_test.html");
   const intro = /<section id="introView"[\s\S]*?<section id="profileView"/.exec(html)?.[0];
@@ -360,15 +401,15 @@ test("keyboard focus pauses the carousel until the user resumes it", () => {
   assert.notEqual(r.run("state.carouselTimer"), null);
 });
 
-test("HTML loads local classic assets with consistent 3.5.8 cache keys", () => {
+test("HTML loads local classic assets with consistent 3.5.9 cache keys", () => {
   const html=read('ai_skill_test.html');const scripts=[...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]);
   assert.deepEqual(scripts.map(s=>s.split('?')[0]),['assets/questions.js','assets/i18n.js','assets/learning.js','assets/modern-ai.js','assets/agentic-workflows.js','assets/harness.js','assets/operational-lab.js','assets/complete-assessment.js','assets/lab-ui.js','assets/assessment.js','assets/report-ui.js','assets/app.js']);
-  for(const src of scripts){assert.ok(src.endsWith('?v=3.5.8'));assert.ok(fs.existsSync(path.join(root,src.split('?')[0])));}
-  assert.match(html, /href="assets\/styles\.css\?v=3\.5\.8"/);
+  for(const src of scripts){assert.ok(src.endsWith('?v=3.5.9'));assert.ok(fs.existsSync(path.join(root,src.split('?')[0])));}
+  assert.match(html, /href="assets\/styles\.css\?v=3\.5\.9"/);
   for (const page of [html, read('index.html')]) {
-    assert.equal([...page.matchAll(/href="aiskilltest_icon\.png\?v=3\.5\.8"/g)].length, 2);
+    assert.equal([...page.matchAll(/href="aiskilltest_icon\.png\?v=3\.5\.9"/g)].length, 2);
   }
-  assert.match(html,/Versione 3\.5\.8/);assert.doesNotMatch(html,/Champion|Expert|Indice 0-100/);
+  assert.match(html,/Versione 3\.5\.9/);assert.doesNotMatch(html,/Champion|Expert|Indice 0-100/);
 });
 
 test("browser startup bindings, optional empty data and completion execute with a minimal DOM adapter", () => {
@@ -480,11 +521,11 @@ test("Modern AI starts, returns to previous answers and saves complete bilingual
     r.run(`state.answers[questions[0].id]=choose(questions[0]);scheduleAutoAdvance(questions[0],0,state.answers[questions[0].id])`);
     assert.equal(r.timers.size,1);r.timers.values().next().value();assert.equal(r.run('state.index'),1);r.run('goPrev()');assert.equal(r.run('state.index'),0);assert.equal(r.run('state.answers[questions[0].id]===choose(questions[0])'),true);
     r.run(`state.answers=Object.fromEntries(questions.map(q=>[q.id,choose(q)]));finishAssessment()`);
-    const report=plain(r.run('state.latestReport'));assert.equal(report.meta.assessmentVersion,'3.5.8');assert.equal(report.meta.scoringVersion,'3.1.0');assert.equal(report.meta.reportSchemaVersion,4);assert.equal(report.meta.questionBankVersion,'2026.11-editorial-1');assert.equal(report.meta.formVersion,'1.8');assert.equal(report.meta.testMode.id,'modern-ai');
+    const report=plain(r.run('state.latestReport'));assert.equal(report.meta.assessmentVersion,'3.5.9');assert.equal(report.meta.scoringVersion,'3.1.0');assert.equal(report.meta.reportSchemaVersion,4);assert.equal(report.meta.questionBankVersion,'2026.11-editorial-1');assert.equal(report.meta.formVersion,'1.8');assert.equal(report.meta.testMode.id,'modern-ai');
     assert.deepEqual(JSON.parse(r.storage.get('aiSkillAssessmentHistory'))[0],report);
     for(const item of report.answers){assert.ok(item.question.includes('\n'));assert.equal(item.selectedRationales.length,1);assert.ok(item.sourceRefs.length>0);assert.ok(r.node('dashboard').innerHTML.includes(item.selectedRationales[0].replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;')));}
     r.run('downloadBlob=(content,name,type)=>{globalThis.download={content,name,type}};exportJson(state.latestReport)');assert.deepEqual(JSON.parse(r.context.download.content),report);
-    const rows=plain(r.context.core.csvRows(report));assert.ok(rows.some(row=>row[1]==='answers.0.selectedRationales.0'));assert.ok(rows.some(row=>row[1]==='answers.0.sourceRefs.0'));assert.equal(rows.find(row=>row[1]==='meta.assessmentVersion')[2],'3.5.8');
+    const rows=plain(r.context.core.csvRows(report));assert.ok(rows.some(row=>row[1]==='answers.0.selectedRationales.0'));assert.ok(rows.some(row=>row[1]==='answers.0.sourceRefs.0'));assert.equal(rows.find(row=>row[1]==='meta.assessmentVersion')[2],'3.5.9');
     const original=r.storage.get('aiSkillAssessmentHistory');r.run('loadLastReport()');assert.equal(r.storage.get('aiSkillAssessmentHistory'),original);
   }
 });
@@ -585,7 +626,7 @@ test("Agents completion, navigation, frozen recommendations, history and exports
     r.run(`state.answers[questions[0].id]=choose(questions[0],false);scheduleAutoAdvance(questions[0],0,state.answers[questions[0].id])`);
     assert.equal(r.timers.size,1);r.timers.values().next().value();assert.equal(r.run('state.index'),1);r.run('goPrev()');assert.equal(r.run('state.index'),0);assert.equal(r.run('state.answers[questions[0].id]===choose(questions[0],false)'),true);
     r.run(`state.answers=Object.fromEntries(questions.map(q=>[q.id,q.options.findIndex(o=>o.score===3)]));finishAssessment()`);
-    const report=plain(r.run('state.latestReport'));assert.equal(report.meta.assessmentVersion,'3.5.8');assert.equal(report.meta.questionBankVersion,'2026.11-editorial-1');assert.equal(report.meta.formVersion,'1.8');assert.equal(report.meta.scoringVersion,'3.1.0');assert.equal(report.meta.reportSchemaVersion,4);assert.equal(report.meta.testMode.id,'agents');assert.equal(report.meta.formId,form);assert.equal(report.meta.language,language);
+    const report=plain(r.run('state.latestReport'));assert.equal(report.meta.assessmentVersion,'3.5.9');assert.equal(report.meta.questionBankVersion,'2026.11-editorial-1');assert.equal(report.meta.formVersion,'1.8');assert.equal(report.meta.scoringVersion,'3.1.0');assert.equal(report.meta.reportSchemaVersion,4);assert.equal(report.meta.testMode.id,'agents');assert.equal(report.meta.formId,form);assert.equal(report.meta.language,language);
     assert.equal(report.results.nextSteps.length,5);assert.ok(report.answers.every(q=>q.selectedRationales.length===1&&q.question.includes('\n')&&typeof q.nextStep==='string'));
     assert.match(r.node('dashboard').innerHTML,language==='it'?/Per approfondire le scelte/:/Develop your decisions/);
     r.run('downloadBlob=(content,name,type)=>{globalThis.download={content,name,type}};exportJson(state.latestReport)');assert.deepEqual(JSON.parse(r.context.download.content),report);
@@ -647,7 +688,7 @@ test("Harness starts, navigates and persists frozen bilingual report/export cont
     const first=r.run('questions[0].options[choose(questions[0])].rationale');assert.ok(!r.node('options').innerHTML.includes(first));
     r.run(`state.answers[questions[0].id]=choose(questions[0]);scheduleAutoAdvance(questions[0],0,state.answers[questions[0].id])`);assert.equal(r.timers.size,1);r.timers.values().next().value();assert.equal(r.run('state.index'),1);r.run('goPrev()');assert.equal(r.run('state.index'),0);assert.equal(r.run('state.answers[questions[0].id]===choose(questions[0])'),true);
     r.run(`state.answers=Object.fromEntries(questions.map(q=>[q.id,q.options.findIndex(o=>o.score===3)]));finishAssessment()`);
-    const report=plain(r.run('state.latestReport'));assert.equal(report.meta.assessmentVersion,'3.5.8');assert.equal(report.meta.questionBankVersion,'2026.11-editorial-1');assert.equal(report.meta.formVersion,'1.8');assert.equal(report.meta.scoringVersion,'3.1.0');assert.equal(report.meta.reportSchemaVersion,4);assert.equal(report.meta.testMode.id,'harness');assert.equal(report.meta.formId,form);assert.equal(report.meta.language,language);assert.equal(report.results.nextSteps.length,6);
+    const report=plain(r.run('state.latestReport'));assert.equal(report.meta.assessmentVersion,'3.5.9');assert.equal(report.meta.questionBankVersion,'2026.11-editorial-1');assert.equal(report.meta.formVersion,'1.8');assert.equal(report.meta.scoringVersion,'3.1.0');assert.equal(report.meta.reportSchemaVersion,4);assert.equal(report.meta.testMode.id,'harness');assert.equal(report.meta.formId,form);assert.equal(report.meta.language,language);assert.equal(report.results.nextSteps.length,6);
     assert.ok(report.answers.every(q=>q.question.includes('\n')&&q.selectedRationales.length===1&&typeof q.nextStep==='string'));
     r.run('downloadBlob=(content,name,type)=>{globalThis.download={content,name,type}};exportJson(state.latestReport)');assert.deepEqual(JSON.parse(r.context.download.content),report);
     const rows=plain(r.context.core.csvRows(report));for(const field of ['answers.0.nextStep','answers.0.selectedRationales.0','answers.0.sourceRefs.0','results.nextSteps.0.text'])assert.ok(rows.some(row=>row[1]===field));

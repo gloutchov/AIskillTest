@@ -6,7 +6,7 @@ Questionario interattivo in italiano e inglese per esplorare conoscenze, giudizi
 
 L'assessment produce un quadro delle evidenze: conoscenze/scenari, pratiche dichiarate, testi con feedback ed esiti simulati restano separati, con copertura e limiti per area. È pensato come strumento diagnostico interno e migliorabile, non come test psicometrico validato.
 
-Versione dell’app **`3.5.8`**, patch editoriale di domande e resoconti.
+Versione candidata dell’app **`3.5.9`**, correzione della navigazione da tastiera; ultimo tag pubblicato `v3.5.8`.
 
 ### Nota sullo sviluppo
 
@@ -57,7 +57,7 @@ La lingua iniziale segue le impostazioni del browser: italiano se il browser è 
 
 La home mostra un carosello con test completo e percorsi tematici. Il riepilogo del completo indica 12 unità per Fondamenti, 16 per Uso operativo e multimodale, 12 per Agenti e 10 per Harness. Il carosello avanza ogni 5 secondi quando la rotazione è attiva. Frecce, indicatori e swipe touch permettono di scegliere il percorso. L’interazione da tastiera sospende la rotazione fino a `Riprendi`. Con la preferenza per movimento ridotto, il carosello parte in pausa e i passaggi di slide sono istantanei.
 
-Durante il test, le domande a scelta singola avanzano automaticamente dopo la selezione. `Indietro` riapre la domanda con la risposta selezionata. Domande a scelta multipla e prove testuali richiedono `Avanti`. Nel Laboratorio operativo occorrono conferma esplicita dell’azione e `Avanti`. Quando cambia la domanda, il focus va al suo titolo. Il pulsante `Interrompi il test` annulla la sessione corrente, previa conferma, e torna alla home senza salvare un report.
+Durante il test, le domande a scelta singola avanzano automaticamente dopo un nuovo clic con il puntatore. Con tastiera o attivazione senza puntatore, scegliere la risposta e premere `Avanti` per proseguire senza cambi di domanda inattesi. `Indietro` riapre la domanda con la risposta selezionata. Domande a scelta multipla e prove testuali richiedono `Avanti`. Nel Laboratorio operativo occorrono conferma esplicita dell’azione e `Avanti`. Quando cambia la domanda, il focus va al suo titolo. Il pulsante `Interrompi il test` annulla la sessione corrente, previa conferma, e torna alla home senza salvare un report.
 
 Nelle domande dichiarative, le alternative restano senza livelli numerici e sono presentate in ordine casuale per favorire la lettura del comportamento descritto. Il comando `Mostra i dettagli` chiarisce le differenze tra applicazione con supporto, autonomia caso per caso, metodo stabile e pratica verificata e condivisibile. Nei quiz, le motivazioni delle alternative si leggono dopo il test nel resoconto.
 
@@ -154,7 +154,7 @@ L'icona a forma di casa accanto al selettore della lingua rimanda al sito princi
 
 ### Versioning
 
-- Versione app `3.5.8`.
+- Versione app candidata `3.5.9`.
 - Tag Git di riferimento `v3.5.8`.
 - Banca domande: `2026.11-editorial-1`.
 - Forma assessment: `1.8`.
@@ -203,7 +203,7 @@ Interactive questionnaire in Italian and English exploring GenAI knowledge, judg
 
 The assessment produces an evidence overview: knowledge/scenarios, self-reported practices, text with feedback, and simulated outcomes remain separate, with area coverage and limits. It is intended as an internal diagnostic tool that can evolve over time, not as a psychometrically validated test.
 
-App version **`3.5.8`**, an editorial update to questions and reports.
+Candidate app version **`3.5.9`**, keyboard navigation fix; latest published tag `v3.5.8`.
 
 ### Development Note
 
@@ -254,7 +254,7 @@ The initial language follows the browser settings: Italian if the browser is in 
 
 The home page shows a carousel with the full test and thematic paths. The full-test breakdown lists 12 units for Foundations, 16 for Operational and multimodal use, 12 for Agents, and 10 for Harnesses. The carousel advances every 5 seconds while rotation is active. Use the arrows, indicators, or touch swipes to select a path. Keyboard interaction pauses rotation until you select `Resume`. With reduced motion enabled, the carousel starts paused and slide changes are immediate.
 
-During the test, single-choice questions advance automatically after selection. `Back` reopens the question with the selected answer. Multiple-choice questions and text tasks require `Next`. Operational lab decisions require explicit confirmation followed by `Next`. When the question changes, focus moves to its heading. The `Interrupt test` button cancels the current session after confirmation and returns to the home page without saving a report.
+During the test, single-choice questions advance automatically after a new pointer click. With a keyboard or non-pointer activation, select an answer and press `Next` to avoid unexpected question changes. `Back` reopens the question with the selected answer. Multiple-choice questions and text tasks require `Next`. Operational lab decisions require explicit confirmation followed by `Next`. When the question changes, focus moves to its heading. The `Interrupt test` button cancels the current session after confirmation and returns to the home page without saving a report.
 
 In declarative questions, options remain unnumbered and are presented in random order to encourage reading the described behavior. The `Show details` control clarifies the differences between applying something with support, working independently case by case, using a stable method, and maintaining a verified, shareable practice. For scored questions, answer explanations are available in the report after the test.
 
@@ -351,7 +351,7 @@ The home icon next to the language selector links to the main website, [glaucosi
 
 ### Versioning
 
-- App version `3.5.8`.
+- Candidate app version `3.5.9`.
 - Reference Git tag `v3.5.8`.
 - Question bank: `2026.11-editorial-1`.
 - Assessment form: `1.8`.

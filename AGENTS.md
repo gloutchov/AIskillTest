@@ -74,7 +74,7 @@ Prima di proporre una modifica per la validazione:
 - La nota privacy deve essere visibile nello step dati.
 - La bibliografia deve essere accessibile dalla landing e dai risultati.
 - Nei test brevi, non mostrare punteggi globali se le dimensioni mancanti rendono il risultato fuorviante.
-- Nelle scelte singole, l'auto-advance deve essere rapido ma reversibile tramite `Indietro`.
+- Nelle scelte singole, l'auto-advance con puntatore deve essere rapido ma reversibile tramite `Indietro`; con tastiera o attivazione senza puntatore è richiesto `Avanti`.
 - Nelle scelte multiple e nei campi testo, il pulsante `Avanti` deve restare obbligatorio.
 - Nei quiz valutati, usare istruzioni neutre prima della risposta e mostrare le motivazioni nel resoconto. I dettagli delle dichiarazioni restano disponibili durante il test.
 

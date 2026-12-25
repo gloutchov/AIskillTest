@@ -82,7 +82,7 @@ function cloneQuestionData(value) {
       return selected;
     }
 
-    const APP_VERSION = "3.5.8";
+    const APP_VERSION = "3.5.9";
     const HISTORY_KEY = "aiSkillAssessmentHistory";
     const ASSESSMENT_EPOCH_KEY = "aiSkillAssessmentClearGeneration";
     const DEFAULT_TEST_MODE_ID = "complete";
@@ -1592,14 +1592,28 @@ function cloneQuestionData(value) {
         $("options").innerHTML = optionMarkup + optionHintToggle(q, opts, detailsVisible);
 
         const inputs = Array.from(document.querySelectorAll(`input[name="${q.id}"]`));
+        let pointerChoice = null;
         inputs.forEach(input => {
+          // A native radio can change while a keyboard user explores the alternatives.
+          // Only a new, non-keyboard click opts into the quick advance.
+          input.addEventListener("click", event => {
+            pointerChoice = !multiple && event.detail > 0 && String(state.answers[q.id]) !== input.value
+              ? input : null;
+          });
+          input.addEventListener("keydown", () => {
+            pointerChoice = null;
+            clearAutoAdvance();
+          });
           input.addEventListener("change", () => {
+            const shouldAdvance = pointerChoice === input;
+            pointerChoice = null;
+            clearAutoAdvance();
             const value = Number(input.value);
             state.answers[q.id] = multiple ? inputs.filter(item => item.checked).map(item => Number(item.value)) : value;
             saveLabDraft();
             inputs.forEach(item => item.closest(".option").classList.toggle("selected", item.checked));
             updateNavigationState(q);
-            if (!multiple) scheduleAutoAdvance(q, state.index, value);
+            if (!multiple && shouldAdvance) scheduleAutoAdvance(q, state.index, value);
           });
         });
         bindHintToggle(q);
