@@ -4,7 +4,7 @@ Questo piano governa le prossime modifiche del progetto `AIskillTest`. Ogni mile
 
 Versione di partenza: `1.0.0`.
 
-Versione di riferimento `3.5.8`, con le milestone 0–29 completate. Il maintainer ha validato il diff della patch editoriale il `2026-11-27`.
+Versione candidata `3.5.9` (ultimo tag pubblicato `v3.5.8`), con le milestone 0–29 completate. Il maintainer ha validato il diff della patch editoriale il `2026-11-27`.
 
 ## Regole di release
 
@@ -947,6 +947,13 @@ Base della review `8a98a8f`. I target sono indicativi e seguono l'ordine delle m
 - Release: nessuna. La modifica riguarda soltanto la configurazione CI. / None. The change is CI configuration only.
 - Verifiche locali 2026-12-09: sintassi YAML e chiavi controllate sulla Dependabot options reference; 87 test Node riusciti con `node --test --experimental-test-isolation=none tests/*.test.mjs` (Node v22.23.5 rifiuta il flag stabile `--test-isolation=none`) e `git diff --check` senza errori. / Local checks on 2026-12-09: YAML syntax and keys checked against the Dependabot options reference; 87 Node tests passed with `node --test --experimental-test-isolation=none tests/*.test.mjs` (Node v22.23.5 rejects the stable `--test-isolation=none` flag) and `git diff --check` reported no errors.
 - Stato / Status: **C**. Il branch è pubblicato con la PR #1 (https://github.com/gloutchov/AIskillTest/pull/1); revisioni di Vesta e Vulcano; chiusura approvata da Glauco con merge normale e cancellazione del branch, senza tag né release. / **C**. The branch is published with PR #1 (https://github.com/gloutchov/AIskillTest/pull/1); reviews by Vesta and Vulcano; closure approved by Glauco with a normal merge and branch deletion, with no tag or release.
+
+## Patch 3.5.9 — Navigazione da tastiera / Keyboard navigation
+
+- Branch proposto `fix/keyboard-radio-advance`; rilievo AI-01. Riprodotto sul sito 3.5.8 (Pages da `bf6b9a2`): freccia verso il basso su radio nativo nella prima domanda di Primi passi seleziona l'alternativa e dopo 280 ms passa alla seconda domanda senza Avanti.
+- Conservare l'avanzamento rapido solo per nuovo clic con puntatore; selezione da tastiera o senza puntatore richiede Avanti. Indietro conserva risposta, focus al titolo quando cambia domanda. Nessuna modifica a scoring, banca, forma, schema, privacy o salvataggio.
+- Preserve fast advancement for a new pointer click only; keyboard and non-pointer selection require Next. Back keeps the selection and question changes focus the heading. No changes to scoring, bank, form, schema, privacy or storage.
+- Stato: candidato in revisione; nessun merge, tag o deploy autorizzato.
 
 ## Backlog opzionale
 
